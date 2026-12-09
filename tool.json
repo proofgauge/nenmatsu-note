@@ -1,0 +1,9 @@
+{
+ "tool": "nenmatsu",
+ "zip": [
+  [
+   "examples/demo-household.json",
+   "examples/練習用の会社員（架空）.json"
+  ]
+ ]
+}

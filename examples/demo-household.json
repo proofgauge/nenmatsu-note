@@ -1,0 +1,87 @@
+{
+ "app": "shinkoku-note",
+ "schemaVersion": 1,
+ "id": "v-demo",
+ "madeBy": "nenmatsu",
+ "people": [
+  {
+   "id": "p2",
+   "label": "わたし",
+   "name": "試験 太郎",
+   "relation": "self",
+   "birthYear": 1984
+  },
+  {
+   "id": "p3",
+   "label": "妻",
+   "name": "試験 若葉",
+   "relation": "spouse",
+   "birthYear": 1986
+  }
+ ],
+ "filings": {
+  "2026": {
+   "p2": {
+    "profile": {
+     "pension": false,
+     "salary": true,
+     "business": false,
+     "medical": false,
+     "housing": false,
+     "hasMyna": null,
+     "device": null,
+     "submit": null
+    },
+    "sogo": null,
+    "sogoManual": false,
+    "nencho": {
+     "answers": {
+      "spouse": true,
+      "life": true,
+      "quake": true
+     },
+     "done": false
+    },
+    "salaryIncome": null,
+    "otherIncome": null,
+    "medical": [],
+    "transport": [],
+    "selfmed": [],
+    "selfmedEffort": {
+     "kinds": [],
+     "issuer": ""
+    },
+    "pension": [],
+    "socialIns": [],
+    "documents": [],
+    "business": null,
+    "result": {
+     "method": null,
+     "filedOn": null,
+     "refund": null,
+     "memo": ""
+    },
+    "memo": "会社の締め切りは総務の案内で確かめる",
+    "locked": false,
+    "guidePrinted": false
+   }
+  }
+ },
+ "payees": [],
+ "trash": [],
+ "settings": {
+  "year": 2026,
+  "filer": "p2",
+  "role": "employee",
+  "mask": {
+   "mynumber": "all",
+   "secret": "all",
+   "card": "keep4"
+  },
+  "bigText": false,
+  "showAll": false,
+  "warnedShared": false,
+  "guideDetail": "short",
+  "split04": true
+ }
+}
