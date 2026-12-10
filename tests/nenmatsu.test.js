@@ -13,7 +13,7 @@ test('年末調整ノートの画面: 年末調整・確定申告も要る？・
   assert.deepEqual(SN.steps.visibleTabs(v), ['home', 'nencho', 'flow', 'schedule', 'tebiki', 'settings']);
   assert.equal(SN.tool.roles.length, 1); assert.equal(SN.tool.nta, false); assert.equal(SN.tool.key, 'nenmatsu-note.v1');
   for (const t of ['medical', 'pension', 'business', 'forms', 'kc']) assert.ok(!SN.tools.hasTab(t), t);
-  assert.equal(SN.tools.whereTab('medical').id, 'iryouhi'); assert.equal(SN.tools.whereTab('business').id, 'shinkoku');
+  assert.equal(SN.tools.whereTab('medical').id, 'iryouhi'); assert.equal(SN.tools.whereTab('business').id, 'kojin');
 });
 test('次にやること: 年末調整 → 確定申告も要るか。答えると済みになる', () => {
   const v = M.newVault(); const a = M.addPerson(v, { label: 'わたし', name: '試験 太郎', birthYear: 1985 }); v.settings.filer = a.id; v.settings.role = 'employee';
