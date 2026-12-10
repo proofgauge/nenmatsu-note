@@ -271,6 +271,7 @@
     const all = CH.map((x) => x.id === 'kc-pension' ? Object.assign({}, x, { secs: kcPensionSecs(year) }) : x);
     const extra = [{ id: 'yougo', t: '用語集', roles: null, special: 'yougo' }, { id: 'karenda', t: '期限カレンダー', roles: null, special: 'karenda' }];
     const list = all.concat(extra).filter((x) => x.id !== 'yomikata' && SN.tools.hasChapter(x.id));
+    const order = SN.tool.chapters || []; list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     if (SN.tool.id !== 'shinkoku') return { mine: list, others: [], yomikata: yomikata(all.find((x) => x.id === 'yomikata')) };
     const mine = list.filter((x) => !x.roles || x.roles.includes(role) || (role === 'employee' && x.id === 'nencho') || (c.f.profile.salary && x.id === 'nencho') || (c.f.business && x.id === 'jigyou') || (c.f.profile.pension && x.id === 'kc-pension'));
     const others = list.filter((x) => !mine.includes(x));
@@ -316,14 +317,22 @@
     if (!l.length) return '';
     return '<p class="tb-src">出典: ' + l.map((s) => '<span>' + E(s.title) + ' <span class="url">' + E(s.url) + '</span>' + (s.via ? ' <span class="via">（' + E(s.via) + '）</span>' : '') + '</span>').join(' ／ ') + '</p>';
   }
+  // 本文の中の用語を、押すと意味が出る言葉にする（1つの説明で同じ言葉は最初の1回だけ）
+  let TERM_RE = null, TERM_KEY = '';
+  function linkTerms(escaped, used) {
+    const words = yougo().map((x) => x[0]).filter((w) => w.length >= 2).sort((a, b) => b.length - a.length);
+    const key = words.join('|'); if (!words.length) return escaped;
+    if (key !== TERM_KEY) { TERM_KEY = key; TERM_RE = new RegExp(words.map((w) => w.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&')).join('|'), 'g'); }
+    return escaped.replace(TERM_RE, (w) => { if (used.has(w)) return w; used.add(w); return '<button type="button" class="yg" data-yg="' + w + '" aria-label="' + w + '（押すと意味が出ます）">' + w + '</button>'; });
+  }
   function secHTML(sec, mode, c, opt) {
-    opt = opt || {};
+    opt = opt || {}; const used = new Set(); const L = (x) => opt.noTerms ? E(x) : linkTerms(E(x), used);
     const keys = (sec.src || []).concat(sec.rule ? [sec.rule] : []);
     let h = '<section class="tb-sec" id="tb-' + E(sec.id) + '" data-sec="' + E(sec.id) + '"><h3>' + E(sec.t) + (sec.yo ? ' <span class="badge b-warn">要確認</span>' : '') + '</h3>';
     if (mode === 'long') {
-      h += '<ol class="tb-steps">' + (sec.l || []).map((x) => '<li>' + E(x) + '</li>').join('') + '</ol>';
+      h += '<ol class="tb-steps">' + (sec.l || []).map((x) => '<li>' + L(x) + '</li>').join('') + '</ol>';
     } else {
-      h += '<ul class="tb-short">' + (sec.s || []).map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>';
+      h += '<ul class="tb-short">' + (sec.s || []).map((x) => '<li>' + L(x) + '</li>').join('') + '</ul>';
     }
     const mine = sec.mine && c ? sec.mine(c).filter(Boolean) : [];
     if (mine.length) h += '<div class="tb-mine"><b>あなたの数字</b>' + mine.map((m) => '<div>' + E(m) + '</div>').join('') + '</div>';
@@ -400,5 +409,5 @@
     return { forms, certs };
   }
 
-  SN.tebiki = { yougo, CH, YOUGO, NQ, ctx, chapters, chapterHTML, secHTML, search, find, forTab, calendar, nenchoPlan, kisoBySalary, kisoByIncome, srcList };
+  SN.tebiki = { linkTerms, yougo, CH, YOUGO, NQ, ctx, chapters, chapterHTML, secHTML, search, find, forTab, calendar, nenchoPlan, kisoBySalary, kisoByIncome, srcList };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

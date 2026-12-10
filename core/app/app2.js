@@ -12,7 +12,7 @@
     if (!role) return lead +
       '<div class="card hi"><h3 id="q-role">あなたに近いものを1つ選んでください</h3><p class="muted">あとで「設定」で変えられます。</p><div class="roles" role="group" aria-labelledby="q-role">' +
       tool.roles.map((k) => '<button class="btn" data-role="' + k + '"><b>' + E(L[k]) + '</b><small>' + E(HLP[k] || '') + '</small></button>').join('') + '</div></div>' + openRow;
-    const helper = role === 'helper'; const birth = tool.id === 'shinkoku' && (role === 'pension' || helper);
+    const helper = role === 'helper'; const birth = (tool.id === 'shinkoku' || tool.id === 'nenkin') && (role === 'pension' || helper);
     return (single ? lead : '<h2>' + E(L[role]) + '</h2>') + '<div class="card hi big">' + (single ? '<h3>はじめに、呼び名だけ教えてください</h3>' : '') +
       '<label><span class="l">' + (helper ? '手伝う相手の呼び名（例: 母）' : 'あなたの呼び名（例: わたし）') + '</span><input id="w-label" value="' + (helper ? '母' : 'わたし') + '"></label>' +
       '<label><span class="l">氏名（なくても使えます。' + (tool.id === 'iryouhi' ? '国の様式の氏名の欄に使います' : '印刷する紙の名前に使います') + '）</span><input id="w-name" placeholder="例: 国税 花子"></label>' +

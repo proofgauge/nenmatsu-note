@@ -1,4 +1,4 @@
-# 年末調整ノート（nenmatsu-note）v0.1
+# 年末調整ノート（nenmatsu-note）v0.1 — 令和8年分（2026年分）対応
 
 会社員の年末調整で、**勤務先に出す申告書** と **そろえる証明書** を確かめる道具です。
 はい・いいえで答えるだけで、出す物の一覧と書き方の手引きが出ます。
@@ -10,7 +10,7 @@
 
 ## 使い始める
 
-1. 配布の zip（`nenmatsu-note-v0.1.0.zip`）を「すべて展開」します。
+1. 配布の zip（`nenmatsu-note-v0.1.1.zip`）を「すべて展開」します。
 2. 中の **`年末調整ノート.html` をダブルクリック** します（Edge・Chrome・Firefox などで開きます）。
 3. 呼び名を入れて「はじめる」。
 
@@ -45,7 +45,7 @@
 
 ```
 npm test              # 単体テスト（node --test）
-npm run release       # site/ と release/nenmatsu-note-v0.1.0.zip を作る
+npm run release       # site/ と release/nenmatsu-note-v0.1.1.zip を作る
 npm run e2e           # zip を展開し、ヘッドレス Chrome で file:// から操作（通信なしも確認）
 npm run e2e:personas  # 会社員になって最初から使ってみる（docs/ux_trial/）
 ```

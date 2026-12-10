@@ -118,7 +118,7 @@
         V = M.newVault(); V.settings.role = role; M.useMask(V.settings.mask);
         const p = M.addPerson(V, { label, name: nm, relation: role === 'helper' ? 'parent' : 'self', birthYear: by > 1900 && by < 2100 ? by : null }); Y = A.defaultYear();
         const f = M.filing(V, Y, p.id, true); const pr = f.profile;
-        pr.pension = tool === 'shinkoku' && (role === 'pension' || role === 'helper'); pr.salary = role === 'employee'; pr.business = role === 'business'; pr.medical = tool !== 'nenmatsu';
+        pr.pension = (tool === 'shinkoku' || tool === 'nenkin') && (role === 'pension' || role === 'helper'); pr.salary = role === 'employee'; pr.business = role === 'business'; pr.medical = tool !== 'nenmatsu';
         const add = (kind, issuer) => f.documents.push(M.docRecord({ kind, issuer, owner: p.id, form: 'paper', location: '' }));
         if (pr.pension) { add('公的年金等の源泉徴収票', '日本年金機構'); f.pension.push(M.pensionRecord({ issuer: '日本年金機構' })); add('社会保険料の納付済額のお知らせ', '市区町村'); }
         if (pr.salary) add('給与所得の源泉徴収票', '勤め先');

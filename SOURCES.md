@@ -35,6 +35,10 @@
 | N-006 | 給与所得者で確定申告が必要な人 | 確認済み | NTA-1900, NTA-NENCHO-KAKUTEI |
 | N-007 | 開業の届出と青色申告の申請 | 確認済み | NTA-2090, NTA-2070 |
 | N-008 | 青色申告特別控除と白色の記帳 | 確認済み | NTA-2072, NTA-2080 |
+| N-009 | 給与所得控除額と給与所得の金額（令和8年分）（table=2200000,fixed,740000,3600000,rate,0.3,80000,6600000,rate,0.2,440000,8500000,rate,0.1,1100000,,fixed,1950000, special=741000,zero,2191000,minus,740000,2193000,flat,1451000,2196000,flat,1453000,2200000,flat,1456000, round4000Below=6600000） | 要確認: 660万円未満は別表第五の表と1,000円未満の違いが出ることがあります。源泉徴収票の「給与所得控除後の金額」が書いてあればそれが正しい額です。 | NTA-1410, NENCHO-R8-CHANGES |
+| P-006 | 所得金額調整控除（給与と年金の両方がある人）（cap=100000, base=100000） | 確認済み | KC-CHOSEI, NTA-1411 |
+| P-007 | 公的年金等に係る申告不要制度の3つの条件（pensionMax=4000000, otherIncomeMax=200000） | 確認済み | KC-FUYOU-SEIDO, NTA-1600 |
+| P-008 | 家内労働者等の必要経費の最低保障（令和8年分は69万円）（minimum=690000） | 要確認: 給与の収入もある人は最低保障の額が変わります。当てはまるかと額は、国税庁の案内で確かめてください。 | NENCHO-R8-CHANGES, KC-SILVER |
 
 ### 日付
 
@@ -159,3 +163,24 @@
 | KC-R7-BIZ | 決算書・収支内訳書を作成した後に所得税の確定申告書を作成する場合の操作手順（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku02.pdf | 国税庁などのページで直接 |
 | KC-R7-SHUSHI | 収支内訳書作成（白色申告）編 操作手順（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan02.pdf | 国税庁などのページで直接 |
 | KC-R7-AO | 決算書作成（青色申告）編 操作手順（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan01.pdf | 国税庁などのページで直接 |
+| NTA-1910 | No.1910 中途退職で年末調整を受けていないとき | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す |
+| NTA-1420 | No.1420 退職金を受け取ったとき（退職所得） | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す |
+| NTA-TEBIKI-NOFU | 納付の方法（令和7年分 確定申告の手引き） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_04.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す |
+| NTA-TEBIKI-TEISHUTSU | 申告書の提出方法（令和7年分 確定申告の手引き） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_03.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す |
+| NTA-QA-KANPU | 確定申告期に多いお問合せ事項Q&A【税金の還付】 | https://www.nta.go.jp/taxes/shiraberu/shinkoku/qa/11.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す |
+| NTA-SOUDAN | 税についての相談窓口 | https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ。番号の選び方は要確認） |
+| NTA-TEBIKI-JUMIN | お知らせ（公的年金等の申告不要と住民税の申告。令和7年分 確定申告の手引き） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/01/1_12.htm | 検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ） |
+| KC-FUYOU-SEIDO | 公的年金等に係る申告不要制度について（確定申告書等作成コーナー よくある質問） | https://www.keisan.nta.go.jp/r6yokuaru_sp/scat2/scat21/scat214/scid094.html | 国税庁などのページで直接 |
+| KC-CHOSEI | 所得金額調整控除とは（確定申告書等作成コーナー よくある質問） | https://www.keisan.nta.go.jp/r6yokuaru_sp/socat1/scid0224.html | 国税庁などのページで直接 |
+| KC-KYUYO | 給料、賃金、賞与などの収入がある場合（作成コーナー よくある質問、令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat21/cat21e/cid443.html | 国税庁などのページで直接 |
+| KC-TAISHOKU | 退職金の収入がある場合（作成コーナー よくある質問、令和6年分） | https://www.keisan.nta.go.jp/r6yokuaru/cat2/cat21/cat21e/cid458.html | 国税庁などのページで直接 |
+| KC-SILVER | 業務に該当しますか（作成コーナー よくある質問、令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/socat2/socat21/scid218.html | 国税庁などのページで直接 |
+| KC-ZATSU-GYOMU | 雑所得（業務）とは（作成コーナー よくある質問、令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru/kessansyo/sonota/cid029.html | 国税庁などのページで直接 |
+| KC-KAIGO | 妻の公的年金から特別徴収される介護保険料などの社会保険料（作成コーナー よくある質問、令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid039.html | 国税庁などのページで直接 |
+| KC-KOUKI | 後期高齢者医療制度の保険料に係る社会保険料控除（作成コーナー よくある質問、令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid040.html | 国税庁などのページで直接 |
+| KC-ETAX-SEND | e-Tax送信を行う方法（作成コーナー よくある質問） | https://www.keisan.nta.go.jp/r1yokuaru/ocat1/cid436.html | 国税庁などのページで直接 |
+| KC-DAIRI | 代理送信を行う方法（マイナンバーカード）（作成コーナー よくある質問、令和6年分） | https://www.keisan.nta.go.jp/r6yokuaru_sp/zoyokobetu/scid2090.html | 国税庁などのページで直接 |
+| NENKIN-GENSEN-MIKATA | 令和7年分 公的年金等の源泉徴収票（見方の説明）（日本年金機構） | https://www.nenkin.go.jp/service/jukyu/tuutisyo/gensen/20251223.html | 国税庁などのページで直接 |
+| NENKIN-GENSEN-LOST | 公的年金等の源泉徴収票をなくしたとき（日本年金機構） | https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html | 国税庁などのページで直接 |
+| NENKIN-FUYOU | 令和9年分「公的年金等の受給者の扶養親族等申告書」の紙の提出方法（日本年金機構） | https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/fuyo/2027fuyoukami.html | 国税庁などのページで直接 |
+| NENKIN-FUYOU-FAQ | 扶養親族等申告書が送付されてきたが、必ず提出は必要か（日本年金機構 Q&A） | https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/rourei/fuyoushinkoku/teishutsu/20140421-01.html | 国税庁などのページで直接 |

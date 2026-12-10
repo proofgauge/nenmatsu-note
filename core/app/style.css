@@ -101,3 +101,28 @@ details > summary { cursor: pointer; font-weight: bold; color: var(--acc); min-h
 #dlg { max-width: min(46rem, 94vw); }
 @media (max-width: 720px) { .tb-layout { grid-template-columns: 1fr; } .tb-toc { position: static; } }
 @media print { .seg, .howto-row, .tb-toc, .tb-q, #tb-results { display: none !important; } .tb-layout { display: block; } .tb-mine, .tb-miss, .tb-ifx, .tb-basis { border-left-width: 3px; } }
+
+/* 年分の表示・一本道・用語のリンク（年金ノートなど） */
+.yearbadge{margin-left:.6rem;padding:.15rem .55rem;border-radius:999px;background:#fff4d6;color:#6a4b00;border:1px solid #e5c56b;font-size:.85rem;font-weight:600;white-space:nowrap}
+.ippon{list-style:none;padding:0;margin:0;counter-reset:none}
+.ippon>li{border:1px solid #d5dbe3;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0;background:#fff}
+.ippon>li.cur{border:2px solid #1f5fbf;box-shadow:0 0 0 3px #dce8fb}
+.ippon>li.done{background:#f3f8f3}
+.ippon .ih{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.ippon .num{display:inline-flex;width:2rem;height:2rem;border-radius:50%;align-items:center;justify-content:center;background:#1f5fbf;color:#fff;font-weight:700}
+.ippon li.done .num{background:#2e7d32}
+.ippon .ib{margin-top:.5rem}
+.stepper{display:flex;gap:.25rem;margin:.4rem 0 .8rem;flex-wrap:wrap}
+.stepper span{flex:1;min-width:2.2rem;text-align:center;padding:.25rem 0;border-radius:6px;background:#e6e9ee;font-size:.85rem}
+.stepper span.d{background:#2e7d32;color:#fff}.stepper span.c{background:#1f5fbf;color:#fff}
+.verdict{font-size:1.25rem;font-weight:700}
+.kcmap td:first-child{width:45%}
+.docl>li{margin:.5rem 0;padding:.6rem .8rem;border:1px solid #d5dbe3;border-radius:8px;list-style:none}
+.docl{padding:0}
+.docl .dn{font-weight:700}
+button.yg{all:unset;cursor:pointer;color:#1f5fbf;text-decoration:underline dotted;text-underline-offset:3px}
+button.yg:focus-visible{outline:2px solid #1f5fbf}
+@media print{.yearbadge{border:1px solid #999}}
+
+/* スマホの幅: 上の帯を固定しない（画面の半分を取らないように） */
+@media (max-width: 40rem) { .top { position: static; } .bname { white-space: nowrap; } .yearbadge { margin-left: .3rem; font-size: .78rem; } }

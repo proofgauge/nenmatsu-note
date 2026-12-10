@@ -4,6 +4,7 @@
   const SN = G.SN = G.SN || {};
   function build() {
     if (SN.tool && SN.tool.id === 'nenmatsu') return worker();
+    if (SN.tool && SN.tool.id === 'nenkin') return retired();
     const M = SN.model; const v = M.newVault();
     const ume = M.addPerson(v, { label: '母', name: '試験 梅子', relation: 'self', birthYear: 1950 });
     const ich = M.addPerson(v, { label: '父', name: '試験 一郎', relation: 'spouse', birthYear: 1948 });
@@ -60,6 +61,27 @@
     f.nencho = { answers: { spouse: true, life: true, quake: true }, done: false };
     f.memo = '会社の締め切りは総務の案内で確かめる';
     v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: me.id, role: 'employee', split04: true });
+    return v;
+  }
+  // 年金ノートの練習: 6月に退職して年金生活に入った父（給与＋年金・年末調整なし）、年金とパートの母、手伝う娘（すべて架空）
+  function retired() {
+    const M = SN.model; const v = M.newVault();
+    const chichi = M.addPerson(v, { label: '父', name: '試験 健一', relation: 'parent', birthYear: 1961 });
+    const haha = M.addPerson(v, { label: '母', name: '試験 和子', relation: 'parent', birthYear: 1963 });
+    const f = M.filing(v, 2026, chichi.id, true);
+    f.profile.pension = true; f.profile.salary = true; f.pensionAllWithheld = true;
+    f.pension = [M.pensionRecord({ issuer: '日本年金機構', paid: 1200000, withheld: 8000, socIns: 60000 })];
+    f.salaries = [{ id: 'w-demo1', payer: '試験工業（架空）', paid: 2800000, afterDed: null, withheld: 52000, socialIns: 410000, nencho: 'none' }];
+    f.retired = { thisYear: true, shinkoku: 'yes' };
+    f.socialIns = [M.socInsRecord({ kind: 'kokuho', how: 'direct', amount: 98000, note: '退職後の国民健康保険（口座振替）' })];
+    [['みどり市民病院（架空）', ['treat'], 64000, '2026-08-05'], ['ひかり薬局（架空）', ['drug'], 9800, '2026-08-05'], ['あおば歯科医院（架空）', ['treat'], 38500, '2026-10-14']].forEach((r) => M.addMedical(v, 2026, chichi.id, { patient: chichi.id, payee: r[0], cats: r[1], paid: r[2], date: r[3] }));
+    f.documents = [M.docRecord({ kind: '公的年金等の源泉徴収票', owner: chichi.id, issuer: '日本年金機構', form: 'paper', location: '' }), M.docRecord({ kind: '給与所得の源泉徴収票', owner: chichi.id, issuer: '試験工業（架空）', form: 'paper', location: '' })];
+    f.memo = 'さくら（娘）が2月に父と一緒に作成コーナーで入力する';
+    const g = M.filing(v, 2026, haha.id, true);
+    g.profile.pension = true; g.profile.salary = true; g.pensionAllWithheld = true;
+    g.pension = [M.pensionRecord({ issuer: '日本年金機構', paid: 780000, withheld: 0, socIns: 0 })];
+    g.salaries = [{ id: 'w-demo2', payer: 'みどりスーパー（架空）', paid: 1050000, afterDed: null, withheld: 3000, socialIns: 0, nencho: 'done' }];
+    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: chichi.id, role: 'helper', split04: true });
     return v;
   }
   SN.demo = { build };

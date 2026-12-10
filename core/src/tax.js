@@ -28,9 +28,44 @@
     const zatsu = Math.max(0, Math.floor(income - ded));
     return { level: '目安', income, deduction: ded, zatsu, over65: o65, otherIncome: other, text: '年金の収入 ' + SN.util.yen(income) + ' − 公的年金等控除 ' + SN.util.yen(Math.floor(ded)) + '（' + (o65 ? '65歳以上' : '65歳未満') + '）＝ 年金の所得 ' + SN.util.yen(zatsu), sources: src, rule };
   }
+  // ---- 給与（パート・再雇用など）: 給与所得の源泉徴収票の「支払金額」→ 給与所得（N-009。2枚以上は合計してから表に当てる）
+  function salaryShotokuOf(year, total) {
+    const r = R().rule(year, 'N-009'); if (!r || total == null) return null; const p = r.params;
+    for (const row of p.special) { const [upTo, kind, val] = row; if (total < upTo) return kind === 'flat' ? val : kind === 'minus' ? Math.max(0, total - val) : 0; }  // zero: 「なし」
+    const a = total < p.round4000Below ? Math.floor(total / 4000) * 4000 : total;
+    for (const row of p.table) { const [upTo, kind, x, y] = row; if (upTo == null || total <= upTo) { const ded = kind === 'fixed' ? x : a * x + y; return Math.max(0, Math.floor(a - ded)); } }
+    return null;
+  }
+  function salaryCalc(year, f) {
+    const list = (f && f.salaries) || []; const rows = list.filter((x) => x.paid != null);
+    if (!rows.length) return { has: false, paid: 0, shotoku: f && f.salaryIncome ? f.salaryIncome : 0, withheld: 0, socialIns: 0, manual: !!(f && f.salaryIncome) };
+    const paid = rows.reduce((a, x) => a + x.paid, 0);
+    const fromSlip = rows.length === 1 && rows[0].afterDed != null ? rows[0].afterDed : null;
+    const calc = salaryShotokuOf(year, paid);
+    const r = R().rule(year, 'N-009');
+    return { has: true, paid, shotoku: fromSlip != null ? fromSlip : calc, calc, fromSlip, withheld: rows.reduce((a, x) => a + (x.withheld || 0), 0), socialIns: rows.reduce((a, x) => a + (x.socialIns || 0), 0),
+      noNencho: rows.some((x) => x.nencho === 'none'), count: rows.length, level: fromSlip != null ? '確定' : '目安', sources: r ? r.sources.map((k) => R().source(year, k)) : [] };
+  }
+  // ---- 雑所得（業務）: シルバー人材センターの配分金・業務委託など。収入 − 必要経費
+  function zatsuWorkCalc(year, f) {
+    const list = ((f && f.zatsuWork) || []).filter((x) => x.income != null);
+    const p8 = (R().rule(year, 'P-008') || { params: { minimum: 690000 } }).params;
+    let income = 0, expense = 0, withheld = 0; const notes = [];
+    for (const x of list) {
+      let ex = x.expense || 0;
+      if (x.kind === 'silver' && x.useMin) { const m = Math.min(x.income, p8.minimum); if (ex < m) { ex = m; notes.push((x.payer || 'シルバー人材センター') + ': 必要経費を最低保障の ' + SN.util.yen(m) + ' で計算（要確認）'); } }
+      income += x.income; expense += ex; withheld += x.withheld || 0;
+    }
+    return { has: list.length > 0, income, expense, shotoku: Math.max(0, income - expense), withheld, notes };
+  }
+  // ---- 所得金額調整控除（給与と年金の両方がある人。P-006）
+  function chosei(year, salaryShotoku, pensionZatsu) {
+    const r = R().rule(year, 'P-006'); if (!r || !salaryShotoku || !pensionZatsu) return 0; const c = r.params.cap;
+    return Math.max(0, Math.min(salaryShotoku, c) + Math.min(pensionZatsu, c) - r.params.base);
+  }
   function businessIncome(f) { if (!f || !f.business) return 0; const b = businessTotals(f.business); return b.line['21']; }
   // 年金以外の合計所得金額（このノートで分かる範囲）
-  function otherIncomeTotal(year, f) { if (!f) return 0; return (f.otherIncome || 0) + (f.salaryIncome || 0) + Math.max(0, businessIncome(f)); }
+  function otherIncomeTotal(year, f) { if (!f) return 0; const sc = salaryCalc(year, f); return (f.otherIncome || 0) + (sc.shotoku || 0) + zatsuWorkCalc(year, f).shotoku + Math.max(0, businessIncome(f)); }
   // 総所得金額等の目安（P-005）
   function sogo(year, v, filerId) {
     const f = SN.model.filing(v, year, filerId, false); const rule = R().rule(year, 'P-005');
@@ -40,7 +75,9 @@
     const parts = []; let total = 0; let unknown = false;
     if (f.profile.pension) { const pi = pensionIncome(year, v, filerId); if (pi.zatsu == null) unknown = true; else { total += pi.zatsu; parts.push('年金の所得 ' + SN.util.yen(pi.zatsu)); } }
     if (f.business) { const b = businessIncome(f); total += b; parts.push('事業の所得 ' + SN.util.yen(b)); }
-    if (f.salaryIncome) { total += f.salaryIncome; parts.push('給与の所得 ' + SN.util.yen(f.salaryIncome)); }
+    const sc = salaryCalc(year, f);
+    if (sc.shotoku) { let sv = sc.shotoku; const pz = f.profile.pension ? (pensionIncome(year, v, filerId).zatsu || 0) : 0; const ch = chosei(year, sv, pz); sv -= ch; total += sv; parts.push('給与の所得 ' + SN.util.yen(sv) + (ch ? '（所得金額調整控除 ' + SN.util.yen(ch) + ' を引いた後）' : '')); }
+    const zw = zatsuWorkCalc(year, f); if (zw.has) { total += zw.shotoku; parts.push('仕事の雑所得 ' + SN.util.yen(zw.shotoku)); }
     if (f.otherIncome) { total += f.otherIncome; parts.push('その他の所得 ' + SN.util.yen(f.otherIncome)); }
     if (unknown || !parts.length) return { level: '要確認', value: null, text: unknown ? '年金の所得が計算できないため、まだ出せません。' : '収入を入れると計算します。', sources: src };
     return { level: '目安', value: Math.max(0, total), text: parts.join(' ＋ ') + ' ＝ ' + SN.util.yen(Math.max(0, total)), sources: src, unsure: rule && rule.unsure };
@@ -83,5 +120,5 @@
     if (L('6') && !L('5') && !L('8')) unsure.push('仕入があります。年の初めと終わりの在庫（棚卸）を入れていないので、⑤⑧は0円のままです（要確認）');
     return { line, free, unsure, params };
   }
-  SN.tax = { age65, pensionDeduction, pensionIncome, otherIncomeTotal, sogo, selfmed, lineOf, businessTotals };
+  SN.tax = { age65, pensionDeduction, pensionIncome, otherIncomeTotal, salaryShotokuOf, salaryCalc, zatsuWorkCalc, chosei, sogo, selfmed, lineOf, businessTotals };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

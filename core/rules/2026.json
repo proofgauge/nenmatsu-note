@@ -290,6 +290,118 @@
   "KC-R7-AO": {
    "title": "決算書作成（青色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）",
    "url": "https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan01.pdf"
+  },
+  "NTA-1910": {
+   "title": "No.1910 中途退職で年末調整を受けていないとき",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"
+  },
+  "NTA-1420": {
+   "title": "No.1420 退職金を受け取ったとき（退職所得）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"
+  },
+  "NTA-TEBIKI-NOFU": {
+   "title": "納付の方法（令和7年分 確定申告の手引き）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_04.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"
+  },
+  "NTA-TEBIKI-TEISHUTSU": {
+   "title": "申告書の提出方法（令和7年分 確定申告の手引き）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_03.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"
+  },
+  "NTA-QA-KANPU": {
+   "title": "確定申告期に多いお問合せ事項Q&A【税金の還付】",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/qa/11.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"
+  },
+  "NTA-SOUDAN": {
+   "title": "税についての相談窓口",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ。番号の選び方は要確認）"
+  },
+  "NTA-TEBIKI-JUMIN": {
+   "title": "お知らせ（公的年金等の申告不要と住民税の申告。令和7年分 確定申告の手引き）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/01/1_12.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ）"
+  },
+  "KC-FUYOU-SEIDO": {
+   "title": "公的年金等に係る申告不要制度について（確定申告書等作成コーナー よくある質問）",
+   "url": "https://www.keisan.nta.go.jp/r6yokuaru_sp/scat2/scat21/scat214/scid094.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-CHOSEI": {
+   "title": "所得金額調整控除とは（確定申告書等作成コーナー よくある質問）",
+   "url": "https://www.keisan.nta.go.jp/r6yokuaru_sp/socat1/scid0224.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KYUYO": {
+   "title": "給料、賃金、賞与などの収入がある場合（作成コーナー よくある質問、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat21/cat21e/cid443.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-TAISHOKU": {
+   "title": "退職金の収入がある場合（作成コーナー よくある質問、令和6年分）",
+   "url": "https://www.keisan.nta.go.jp/r6yokuaru/cat2/cat21/cat21e/cid458.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-SILVER": {
+   "title": "業務に該当しますか（作成コーナー よくある質問、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/socat2/socat21/scid218.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-ZATSU-GYOMU": {
+   "title": "雑所得（業務）とは（作成コーナー よくある質問、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru/kessansyo/sonota/cid029.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KAIGO": {
+   "title": "妻の公的年金から特別徴収される介護保険料などの社会保険料（作成コーナー よくある質問、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid039.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KOUKI": {
+   "title": "後期高齢者医療制度の保険料に係る社会保険料控除（作成コーナー よくある質問、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid040.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-ETAX-SEND": {
+   "title": "e-Tax送信を行う方法（作成コーナー よくある質問）",
+   "url": "https://www.keisan.nta.go.jp/r1yokuaru/ocat1/cid436.html",
+   "retrieved": "2026-12-10"
+  },
+  "KC-DAIRI": {
+   "title": "代理送信を行う方法（マイナンバーカード）（作成コーナー よくある質問、令和6年分）",
+   "url": "https://www.keisan.nta.go.jp/r6yokuaru_sp/zoyokobetu/scid2090.html",
+   "retrieved": "2026-12-10"
+  },
+  "NENKIN-GENSEN-MIKATA": {
+   "title": "令和7年分 公的年金等の源泉徴収票（見方の説明）（日本年金機構）",
+   "url": "https://www.nenkin.go.jp/service/jukyu/tuutisyo/gensen/20251223.html",
+   "retrieved": "2026-12-10"
+  },
+  "NENKIN-GENSEN-LOST": {
+   "title": "公的年金等の源泉徴収票をなくしたとき（日本年金機構）",
+   "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html",
+   "retrieved": "2026-12-10"
+  },
+  "NENKIN-FUYOU": {
+   "title": "令和9年分「公的年金等の受給者の扶養親族等申告書」の紙の提出方法（日本年金機構）",
+   "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/fuyo/2027fuyoukami.html",
+   "retrieved": "2026-12-10"
+  },
+  "NENKIN-FUYOU-FAQ": {
+   "title": "扶養親族等申告書が送付されてきたが、必ず提出は必要か（日本年金機構 Q&A）",
+   "url": "https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/rourei/fuyoushinkoku/teishutsu/20140421-01.html",
+   "retrieved": "2026-12-10"
   }
  },
  "rules": [
@@ -962,6 +1074,118 @@
     "NTA-2080"
    ],
    "text": "青色: 複式簿記などの条件で55万円（e-Taxか電子帳簿でさらに65万円）、それ以外は10万円。白色も記帳と保存が必要（帳簿7年、書類5年）。"
+  },
+  {
+   "id": "N-009",
+   "title": "給与所得控除額と給与所得の金額（令和8年分）",
+   "status": "公式",
+   "sources": [
+    "NTA-1410",
+    "NENCHO-R8-CHANGES"
+   ],
+   "params": {
+    "table": [
+     [
+      2200000,
+      "fixed",
+      740000
+     ],
+     [
+      3600000,
+      "rate",
+      0.3,
+      80000
+     ],
+     [
+      6600000,
+      "rate",
+      0.2,
+      440000
+     ],
+     [
+      8500000,
+      "rate",
+      0.1,
+      1100000
+     ],
+     [
+      null,
+      "fixed",
+      1950000
+     ]
+    ],
+    "special": [
+     [
+      741000,
+      "zero"
+     ],
+     [
+      2191000,
+      "minus",
+      740000
+     ],
+     [
+      2193000,
+      "flat",
+      1451000
+     ],
+     [
+      2196000,
+      "flat",
+      1453000
+     ],
+     [
+      2200000,
+      "flat",
+      1456000
+     ]
+    ],
+    "round4000Below": 6600000
+   },
+   "text": "給与の収入（源泉徴収票の支払金額。2枚以上あるときは合計）から給与所得控除額を引いた額が給与所得。令和8年分は最低74万円。69万1千円以上220万円未満は特別の表。660万円未満は所得税法別表第五（このノートは4千円単位で計算する目安）。",
+   "unsure": "660万円未満は別表第五の表と1,000円未満の違いが出ることがあります。源泉徴収票の「給与所得控除後の金額」が書いてあればそれが正しい額です。"
+  },
+  {
+   "id": "P-006",
+   "title": "所得金額調整控除（給与と年金の両方がある人）",
+   "status": "verified",
+   "sources": [
+    "KC-CHOSEI",
+    "NTA-1411"
+   ],
+   "params": {
+    "cap": 100000,
+    "base": 100000
+   },
+   "text": "給与所得控除後の給与等の金額（10万円まで）＋公的年金等に係る雑所得の金額（10万円まで）−10万円 を、給与所得から引く。"
+  },
+  {
+   "id": "P-007",
+   "title": "公的年金等に係る申告不要制度の3つの条件",
+   "status": "verified",
+   "sources": [
+    "KC-FUYOU-SEIDO",
+    "NTA-1600"
+   ],
+   "params": {
+    "pensionMax": 4000000,
+    "otherIncomeMax": 200000
+   },
+   "text": "公的年金等の収入金額が400万円以下、公的年金等の全部が源泉徴収の対象、公的年金等に係る雑所得以外の所得金額が20万円以下。還付を受けるには申告書の提出が要る。申告不要でも住民税の申告が要る場合がある。"
+  },
+  {
+   "id": "P-008",
+   "title": "家内労働者等の必要経費の最低保障（令和8年分は69万円）",
+   "status": "公式",
+   "sources": [
+    "NENCHO-R8-CHANGES",
+    "KC-SILVER"
+   ],
+   "params": {
+    "minimum": 690000
+   },
+   "text": "シルバー人材センターの配分金などで、この特例に当たる人は、必要経費を最低69万円（収入がそれより少なければ収入の額）にできる（令和8年分）。",
+   "unsure": "給与の収入もある人は最低保障の額が変わります。当てはまるかと額は、国税庁の案内で確かめてください。"
   }
  ],
  "dates": [
@@ -1365,5 +1589,72 @@
     "text": "e-Tax なら「送信前の申告内容確認」→送信→「送信結果の確認」。印刷して出すなら「申告書等印刷」。"
    }
   ]
- }
+ },
+ "changes": [
+  {
+   "id": "kiso",
+   "tools": [
+    "all"
+   ],
+   "t": "基礎控除が上がりました",
+   "s": "合計所得金額489万円以下の人は104万円になりました（改正前は所得に応じて95万・88万・68万円）。489万円を超える人も、段階的に上がっています。",
+   "src": [
+    "NENCHO-R8-CHANGES",
+    "NTA-1199"
+   ]
+  },
+  {
+   "id": "kyuyo",
+   "tools": [
+    "nenmatsu",
+    "fukugyo",
+    "nenkin",
+    "shinkoku"
+   ],
+   "t": "給与所得控除の最低額が74万円に",
+   "s": "給与の収入が220万円以下の人は、給与所得控除が74万円（令和7年分は65万円）。パートや再雇用の給与がある人に関係します。",
+   "src": [
+    "NENCHO-R8-CHANGES",
+    "NTA-1410"
+   ]
+  },
+  {
+   "id": "fuyou",
+   "tools": [
+    "all"
+   ],
+   "t": "扶養・配偶者に入れる人の所得の条件が62万円以下に",
+   "s": "扶養親族や同一生計配偶者の所得の条件が62万円以下（改正前は58万円以下。給与だけなら収入136万円以下）になりました。",
+   "src": [
+    "NENCHO-R8-CHANGES",
+    "NTA-1180"
+   ]
+  },
+  {
+   "id": "kanai",
+   "tools": [
+    "nenkin",
+    "kojin",
+    "fukugyo",
+    "shinkoku"
+   ],
+   "t": "シルバー人材センターの配分金などの必要経費の最低額が69万円に",
+   "s": "家内労働者等の特例で、必要経費の最低保障が69万円（改正前は65万円）になりました。",
+   "src": [
+    "NENCHO-R8-CHANGES"
+   ]
+  },
+  {
+   "id": "seiho",
+   "tools": [
+    "nenmatsu",
+    "fukugyo"
+   ],
+   "t": "23歳未満の扶養親族がいる人の生命保険料控除",
+   "s": "令和8・9年分は、23歳未満の扶養親族がいる人の一般生命保険料控除の上限が6万円になりました。",
+   "src": [
+    "NENCHO-R8-CHANGES"
+   ]
+  }
+ ]
 }

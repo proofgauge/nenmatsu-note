@@ -15,7 +15,9 @@
   const ROLES = ['pension', 'employee', 'business', 'helper', 'self'];
   function defaultSettings() { return { year: null, filer: null, role: null, mask: Object.assign({}, SN.guard.DEFAULTS), bigText: false, showAll: false, warnedShared: false, guideDetail: 'short' }; }
   function blankFiling() {
-    return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, nencho: null, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false };
+    return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, nencho: null, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false,
+      // 年金ノート: 仕事の収入（給与・雑所得）、退職した年、一本道の「済み」、書類の「そろった」
+      salaries: [], zatsuWork: [], noWork: false, retired: null, pensionAllWithheld: null, ippon: {}, docChecks: {} };
   }
   // 番号の伏せ方（ノートの設定）。記録を作るときに使う
   let MASK = null;
@@ -44,6 +46,8 @@
     f.documents = prev.documents.map((d) => ({ id: U().uid('d'), kind: d.kind, owner: d.owner, issuer: d.issuer, form: d.form, location: d.location, received: null, note: '', fromLastYear: true }));
     f.pension = prev.pension.map((p) => ({ id: U().uid('n'), issuer: p.issuer, paid: null, withheld: null, socIns: null, docId: null, note: '', fromLastYear: true }));
     if (prev.business) f.business = { year: prev.business.year + 1, income: [], expenses: [], allocation_note: prev.business.allocation_note || '', map: Object.assign({}, prev.business.map), fromLastYear: true };
+    f.salaries = (prev.salaries || []).map((s) => ({ id: U().uid('w'), payer: s.payer, paid: null, afterDed: null, withheld: null, socialIns: null, nencho: null, fromLastYear: true }));
+    f.zatsuWork = (prev.zatsuWork || []).map((s) => ({ id: U().uid('z'), payer: s.payer, kind: s.kind, income: null, expense: null, withheld: null, useMin: s.useMin, fromLastYear: true }));
     f.selfmedEffort = { kinds: (prev.selfmedEffort && prev.selfmedEffort.kinds || []).slice(), issuer: prev.selfmedEffort && prev.selfmedEffort.issuer || '' };
     f.socialIns = prev.socialIns.map((s) => ({ id: U().uid('s'), kind: s.kind, how: s.how, amount: null, note: '', fromLastYear: true }));
     f.lastYear = { result: Object.assign({}, prev.result), memo: prev.memo || '', medicalTotal: prev.medical.reduce((a, m) => a + (m.paid || 0) - Math.min(m.reimbursed || 0, m.paid || 0), 0) + prev.transport.reduce((a, t) => a + fareTotal(t), 0) };
