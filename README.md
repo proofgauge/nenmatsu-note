@@ -10,7 +10,7 @@
 
 ## 使い始める
 
-1. 配布の zip（`nenmatsu-note-v0.1.2.zip`）を「すべて展開」します。
+1. 配布の zip（`nenmatsu-note-v0.1.3.zip`）を「すべて展開」します。
 2. 中の **`年末調整ノート.html` をダブルクリック** します（Edge・Chrome・Firefox などで開きます）。
 3. 呼び名を入れて「はじめる」。
 
@@ -45,7 +45,7 @@
 
 ```
 npm test              # 単体テスト（node --test）
-npm run release       # site/ と release/nenmatsu-note-v0.1.2.zip を作る
+npm run release       # site/ と release/nenmatsu-note-v0.1.3.zip を作る
 npm run e2e           # zip を展開し、ヘッドレス Chrome で file:// から操作（通信なしも確認）
 npm run e2e:personas  # 会社員になって最初から使ってみる（docs/ux_trial/）
 ```
