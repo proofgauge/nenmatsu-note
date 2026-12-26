@@ -41,8 +41,9 @@ function session() {
 }
 
 test('練習・読込・復元で置き換えたデータは元のファイルに書かない', async () => {
-  const { A, writes, entries, note } = session();
+  const { A, writes, entries, note, element } = session();
   await A.chooseFile();
+  assert.match(element('#savestate').innerHTML, /personal[.]json」に自動保存済み ✓/);
   A.replaceAll(note('another'), '別のノート');
   A.saveNow();
   await tick();

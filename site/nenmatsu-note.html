@@ -3201,7 +3201,7 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
     let h = localErr ? '<span class="warn">' + E(localErr) + '</span>' :
       (localSaved ? '<span>このパソコンに自動保存 ✓</span>' : '<span>このパソコンのノート</span>');
     if (fileHandle) h += fileErr === 'need' ? ' <span class="warn">ファイル「' + E(fileName) + '」への保存を止めています</span> <button class="btn small" data-act="reconnect">つなぎ直す</button>' : fileErr ? ' <span class="warn">' + E(fileErr) + '</span>' : ' ／ ファイル「' + E(fileName) + '」' +
-      (lastFile && !dirty ? 'に保存済み ✓ ' + hhmm(lastFile) : 'に保存中…');
+      (lastFile && !dirty ? 'に自動保存済み ✓ ' + hhmm(lastFile) : 'に保存中…');
     else h += ' ／ ファイルの控え: ' + (lastFile ? hhmm(lastFile) : 'まだ') + (dirty ? ' <span class="warn">（そのあと変更あり）</span> <button class="btn small" data-act="backup">控えを保存</button>' : '');
     s.innerHTML = h;
   }
